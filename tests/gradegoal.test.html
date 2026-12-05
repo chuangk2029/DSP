@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>GradeGoal regression checks</title><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body>
+<h1>GradeGoal regression checks</h1>
+<p>This test page uses in-memory storage, separate from your saved course inputs.</p>
+<pre id="test-results">Running…</pre>
+<div hidden>
+  <input id="target" value="85" aria-describedby="target-error"><span id="target-error"></span>
+  <table><tbody id="items"></tbody></table>
+  <button id="add-item">Add item</button><button id="load-example">Load Example</button><button id="reset">Reset</button>
+  <div id="storage-status"></div><div id="weight-summary"></div><div id="validation"></div>
+  <div id="projected-label"></div><div id="projected"></div><div id="projected-note"></div>
+  <div id="required"></div><div id="required-note"></div><div id="outlook"></div>
+</div>
+<script>
+  // Isolate tests from real browser storage, including when opening this file directly.
+  const testStorage = new Map();
+  Object.defineProperty(window, "localStorage", { value: {
+    getItem: key => testStorage.get(key) ?? null,
+    setItem: (key, value) => testStorage.set(key, value)
+  }, configurable: true });
+</script>
+<script src="../script.js"></script>
+<script src="gradegoal.test.js"></script>
+</body>
+</html>

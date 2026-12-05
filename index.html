@@ -27,7 +27,8 @@
       <div class="section-heading"><div><h2 id="items-heading">Your grading items</h2><p>Use the weights from your course syllabus. Adjust upcoming scores to explore.</p></div><div class="actions"><button type="button" id="load-example" class="button secondary">Load Example</button><button type="button" id="reset" class="button subtle">Reset</button></div></div>
       <div class="table-wrap"><table><caption class="sr-only">Course grading items and what-if scores</caption><thead><tr><th scope="col">Item name</th><th scope="col">Weight (%)</th><th scope="col">Status</th><th scope="col">Score (%)</th><th scope="col"><span class="sr-only">Remove item</span></th></tr></thead><tbody id="items"></tbody></table></div>
       <div class="table-footer"><button type="button" id="add-item" class="button secondary">+ Add item</button><div id="weight-summary" class="weight-summary" role="status"></div></div>
-      <p class="helper">Completed scores are fixed. Upcoming scores are your what-if estimates.</p>
+      <p class="helper">Enter category averages directly, or optionally calculate individual categories from assignments. Completed scores are fixed; upcoming scores are what-if estimates.</p>
+      <p id="storage-status" class="helper" role="status"></p>
       <div id="validation" class="validation" role="status" hidden></div>
     </section>
     <section class="results" aria-labelledby="results-heading" aria-live="polite" aria-atomic="true">
