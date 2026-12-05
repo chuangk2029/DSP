@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan your course grade with a simple weighted grade calculator.">
+  <title>GradeGoal — Plan your next grade</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <a class="brand" href="index.html" aria-label="GradeGoal home"><span class="brand-icon" aria-hidden="true">G</span>GradeGoal</a>
+      <span class="header-note">A little planning. A clearer goal.</span>
+    </header>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR COURSE, IN PERSPECTIVE</p>
+      <h1 id="page-title">Know what you need.<br><span>See what’s possible.</span></h1>
+      <p>Bring your grades together, try a few what-ifs, and make a plan for what comes next.</p>
+    </section>
+    <section class="panel target-panel" aria-labelledby="target-heading">
+      <div><h2 id="target-heading">What’s your goal?</h2><p>Set the overall course grade you’re aiming for.</p></div>
+      <div class="target-field"><label for="target">Target course grade</label><div class="percent-input"><input id="target" type="number" min="0" max="100" step="any" value="85" required aria-describedby="target-error"><span aria-hidden="true">%</span></div><span class="field-error" id="target-error"></span></div>
+    </section>
+    <section class="panel items-panel" aria-labelledby="items-heading">
+      <div class="section-heading"><div><h2 id="items-heading">Your grading items</h2><p>Use the weights from your course syllabus. Adjust upcoming scores to explore.</p></div><div class="actions"><button type="button" id="load-example" class="button secondary">Load Example</button><button type="button" id="reset" class="button subtle">Reset</button></div></div>
+      <div class="table-wrap"><table><caption class="sr-only">Course grading items and what-if scores</caption><thead><tr><th scope="col">Item name</th><th scope="col">Weight (%)</th><th scope="col">Status</th><th scope="col">Score (%)</th><th scope="col"><span class="sr-only">Remove item</span></th></tr></thead><tbody id="items"></tbody></table></div>
+      <div class="table-footer"><button type="button" id="add-item" class="button secondary">+ Add item</button><div id="weight-summary" class="weight-summary" role="status"></div></div>
+      <p class="helper">Completed scores are fixed. Upcoming scores are your what-if estimates.</p>
+      <div id="validation" class="validation" role="status" hidden></div>
+    </section>
+    <section class="results" aria-labelledby="results-heading" aria-live="polite" aria-atomic="true">
+      <h2 id="results-heading" class="sr-only">Your results</h2>
+      <article class="result-card projected"><p class="result-label" id="projected-label">Projected overall grade</p><p class="result-value" id="projected">—</p><p id="projected-note">Add your items to see your projection.</p></article>
+      <article class="result-card required"><p class="result-label">Average needed on upcoming work</p><p class="result-value" id="required">—</p><p id="required-note">Weighted by each item’s share of the course.</p></article>
+      <div class="outlook" id="outlook">Your results will appear when your inputs are valid and weights total 100%.</div>
+    </section>
+    <footer><strong>A little math, a lot more clarity.</strong><p>Calculations use the weights you enter. Check your syllabus for course-specific grading rules.</p></footer>
+  </main>
+</body>
+</html>
